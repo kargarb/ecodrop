@@ -484,6 +484,262 @@
     .benefits-grid { grid-template-columns:1fr; }
     .stages-flow { grid-template-columns:1fr; }
   }
+
+  /* ─── SAVINGS CALCULATOR ─── */
+  .calc-section {
+    padding: 6rem 5%;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .calc-section::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: var(--blue-pale);
+    border-radius: 50%;
+    opacity: .6;
+    pointer-events: none;
+  }
+  .calc-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .calc-grid {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .calc-card {
+    background: #fff;
+    border: 1.5px solid var(--blue-light);
+    border-radius: 28px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(11,42,107,.07);
+  }
+  .calc-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--blue-deep);
+    margin-bottom: .4rem;
+  }
+  .calc-subtitle {
+    font-size: .85rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+
+  /* slider row */
+  .calc-field { margin-bottom: 1.8rem; }
+  .calc-field-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .8rem;
+  }
+  .calc-field-label span:first-child {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .calc-badge {
+    background: var(--blue-mid);
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 600;
+    padding: .3rem .9rem;
+    border-radius: 100px;
+    min-width: 110px;
+    text-align: center;
+  }
+  .calc-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 100px;
+    background: var(--blue-light);
+    outline: none;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .calc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--blue-mid);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(26,86,219,.35);
+    border: 2px solid #fff;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .calc-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 14px rgba(26,86,219,.45);
+  }
+  .calc-slider::-moz-range-thumb {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--blue-mid);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(26,86,219,.35);
+    border: 2px solid #fff;
+  }
+
+  /* number inputs */
+  .calc-input-wrap {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--blue-light);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: border .2s, box-shadow .2s;
+  }
+  .calc-input-wrap:focus-within {
+    border-color: var(--blue-mid);
+    box-shadow: 0 0 0 3px rgba(26,86,219,.1);
+  }
+  .calc-input-prefix {
+    padding: .8rem 1rem;
+    font-size: 1rem;
+    color: var(--text-muted);
+    background: var(--blue-pale);
+    font-weight: 500;
+    border-right: 1.5px solid var(--blue-light);
+  }
+  .calc-input-wrap input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: .8rem 1rem;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    background: transparent;
+  }
+  .calc-input-suffix {
+    padding: .8rem 1rem;
+    font-size: .8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* results panel */
+  .calc-results {
+    background: var(--blue-pale);
+    border: 1.5px solid var(--blue-light);
+    border-radius: 28px;
+    padding: 2.5rem;
+    position: sticky;
+    top: 100px;
+  }
+  .calc-results-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--blue-deep);
+    margin-bottom: 1.8rem;
+    padding-bottom: 1rem;
+    border-bottom: 1.5px dashed var(--blue-light);
+  }
+  .calc-result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px dashed rgba(186,230,253,.7);
+  }
+  .calc-result-row:last-of-type { border-bottom: none; }
+  .calc-result-label {
+    font-size: .88rem;
+    color: var(--text-muted);
+  }
+  .calc-result-row.highlight .calc-result-label {
+    font-weight: 700;
+    color: var(--blue-deep);
+    font-size: .95rem;
+  }
+  .calc-result-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--blue-mid);
+  }
+  .calc-result-row.highlight .calc-result-value {
+    font-size: 1.7rem;
+    color: var(--blue-deep);
+  }
+  .calc-note {
+    margin-top: 1.5rem;
+    font-size: .75rem;
+    color: var(--text-muted);
+    text-align: center;
+    font-style: italic;
+  }
+  .calc-cta-row {
+    margin-top: 2rem;
+  }
+  .calc-cta-row button {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 14px;
+    border: none;
+    background: var(--blue-mid);
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    transition: background .2s, transform .15s, box-shadow .2s;
+  }
+  .calc-cta-row button:hover {
+    background: var(--blue-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,86,219,.3);
+  }
+
+  /* big savings highlight */
+  .calc-savings-hero {
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+    border-radius: 18px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .calc-savings-hero .savings-label {
+    font-size: .75rem;
+    color: rgba(255,255,255,.65);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: .3rem;
+  }
+  .calc-savings-hero .savings-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+  .calc-savings-hero .savings-period {
+    font-size: .82rem;
+    color: rgba(255,255,255,.65);
+    margin-top: .3rem;
+  }
+
+  @media (max-width: 900px) {
+    .calc-grid { grid-template-columns: 1fr; }
+    .calc-results { position: static; }
+  }
 </style>
 </head>
 <body>
@@ -652,6 +908,108 @@
   </div>
 </section>
 
+<!-- SAVINGS CALCULATOR -->
+<section class="calc-section">
+  <div class="calc-inner">
+    <div class="reveal">
+      <div class="section-label">Calculadora de Ahorro</div>
+      <h2>Descubre cuánto<br><em>puedes ahorrar.</em></h2>
+    </div>
+    <div class="calc-grid">
+      <!-- INPUTS -->
+      <div class="calc-card reveal">
+        <h3>Calculadora de Ahorro</h3>
+        <p class="calc-subtitle">Compara tu gasto en garrafones vs. suscripción EcoDrop y descubre tu ahorro real.</p>
+
+        <!-- Consumo semanal slider -->
+        <div class="calc-field">
+          <div class="calc-field-label">
+            <span>Consumo Semanal</span>
+            <span class="calc-badge" id="badge-garrafones">4 garrafones</span>
+          </div>
+          <input type="range" class="calc-slider" id="slider-garrafones"
+            min="1" max="14" value="4" step="1">
+        </div>
+
+        <!-- Precio por garrafón -->
+        <div class="calc-field">
+          <div class="calc-field-label">
+            <span>Precio por Garrafón</span>
+          </div>
+          <div class="calc-input-wrap">
+            <span class="calc-input-prefix">$</span>
+            <input type="number" id="input-precio" value="170" min="50" max="500" step="5">
+            <span class="calc-input-suffix">MXN</span>
+          </div>
+        </div>
+
+        <!-- Propinas / Extras -->
+        <div class="calc-field">
+          <div class="calc-field-label">
+            <span>Propinas / Extras al mes</span>
+          </div>
+          <div class="calc-input-wrap">
+            <span class="calc-input-prefix">$</span>
+            <input type="number" id="input-extras" value="200" min="0" max="1000" step="10">
+            <span class="calc-input-suffix">MXN</span>
+          </div>
+        </div>
+
+        <!-- Plan selector -->
+        <div class="calc-field">
+          <div class="calc-field-label">
+            <span>Plan EcoDrop</span>
+          </div>
+          <div class="calc-input-wrap">
+            <select id="select-plan" style="flex:1; border:none; outline:none; padding:.8rem 1rem; font-size:.92rem; font-family:'DM Sans',sans-serif; color:var(--text-dark); background:transparent; cursor:pointer;">
+              <option value="299">Esencial — $299/mes</option>
+              <option value="399" selected>Premium — $399/mes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="calc-results reveal">
+        <div class="calc-savings-hero">
+          <div class="savings-label">Ahorro Anual Estimado</div>
+          <div class="savings-amount" id="result-anual">$33,329</div>
+          <div class="savings-period">al cambiar a EcoDrop</div>
+        </div>
+
+        <div class="calc-results-title">Desglose mensual</div>
+
+        <div class="calc-result-row">
+          <span class="calc-result-label">Gasto mensual en garrafones</span>
+          <span class="calc-result-value" id="result-gasto-garrafones">$2,942</span>
+        </div>
+        <div class="calc-result-row">
+          <span class="calc-result-label">Propinas y extras</span>
+          <span class="calc-result-value" id="result-extras">$200</span>
+        </div>
+        <div class="calc-result-row">
+          <span class="calc-result-label">Total actual / mes</span>
+          <span class="calc-result-value" id="result-total-actual">$3,142</span>
+        </div>
+        <div class="calc-result-row">
+          <span class="calc-result-label">Suscripción EcoDrop</span>
+          <span class="calc-result-value" id="result-suscripcion">$399</span>
+        </div>
+        <div class="calc-result-row highlight">
+          <span class="calc-result-label">💰 Ahorro Mensual</span>
+          <span class="calc-result-value" id="result-mensual">$2,743</span>
+        </div>
+
+        <p class="calc-note">*Cálculo estimado basado en 4.33 semanas por mes.</p>
+
+        <div class="calc-cta-row">
+          <button onclick="scrollToPreorder()">Quiero empezar a ahorrar →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PRICING -->
 <section class="section" style="background:var(--blue-pale);">
   <div class="section-inner">
@@ -757,7 +1115,50 @@
 </footer>
 
 <script>
-  // Scroll reveal
+  // ─── SAVINGS CALCULATOR ───
+  function formatMXN(val) {
+    return '$' + Math.round(val).toLocaleString('es-MX');
+  }
+
+  function updateCalc() {
+    const garrafones = parseInt(document.getElementById('slider-garrafones').value);
+    const precio = parseFloat(document.getElementById('input-precio').value) || 0;
+    const extras = parseFloat(document.getElementById('input-extras').value) || 0;
+    const plan   = parseFloat(document.getElementById('select-plan').value);
+
+    // Update badge label
+    const label = garrafones === 1 ? '1 garrafón' : garrafones + ' garrafones';
+    document.getElementById('badge-garrafones').textContent = label;
+
+    // Calculations
+    const semanasAlMes   = 4.33;
+    const gastoGarrafones = garrafones * precio * semanasAlMes;
+    const totalActual     = gastoGarrafones + extras;
+    const ahorroMensual   = totalActual - plan;
+    const ahorroAnual     = ahorroMensual * 12;
+
+    document.getElementById('result-gasto-garrafones').textContent = formatMXN(gastoGarrafones);
+    document.getElementById('result-extras').textContent           = formatMXN(extras);
+    document.getElementById('result-total-actual').textContent     = formatMXN(totalActual);
+    document.getElementById('result-suscripcion').textContent      = formatMXN(plan);
+    document.getElementById('result-mensual').textContent          = formatMXN(Math.max(0, ahorroMensual));
+    document.getElementById('result-anual').textContent            = formatMXN(Math.max(0, ahorroAnual));
+
+    // Update slider track fill color
+    const slider = document.getElementById('slider-garrafones');
+    const pct = ((garrafones - slider.min) / (slider.max - slider.min)) * 100;
+    slider.style.background = `linear-gradient(to right, var(--blue-mid) ${pct}%, var(--blue-light) ${pct}%)`;
+  }
+
+  document.getElementById('slider-garrafones').addEventListener('input', updateCalc);
+  document.getElementById('input-precio').addEventListener('input', updateCalc);
+  document.getElementById('input-extras').addEventListener('input', updateCalc);
+  document.getElementById('select-plan').addEventListener('change', updateCalc);
+
+  // Initialize
+  updateCalc();
+
+
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
